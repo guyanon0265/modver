@@ -1,14 +1,27 @@
 {
-  "name": "modver-cli",
+  "name": "modver",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Fetches and displays Fabric and NeoForge version data",
+  "main": "src/index.js",
+  "bin": {
+    "modver": "src/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "files": [
+    "src/index.js",
+    "src/fabric.js",
+    "src/neoforge.js",
+    "src/utils.js",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
