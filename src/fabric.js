@@ -38,7 +38,7 @@ export async function getFabricVersions(minecraftVersion) {
     const [loader, yarn, api] = await Promise.all([
         fetch(`${FABRIC_LOADER_PATH}/${minecraftVersion}`)
             .then((r) => (r.ok ? r.json() : []))
-            .then((d) => d[0]?.loader?.version ?? ""),
+            .then((d) => (d.find((e) => e.loader?.stable) ?? d[0])?.loader?.version ?? ""),
 
         isObfuscated
             ? fetch(`${FABRIC_YARN_PATH}/${minecraftVersion}`)
