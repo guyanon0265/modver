@@ -44,7 +44,7 @@ export async function getNeoForgeVersions(minecraftVersion) {
   return {
     neo_version: neoVersion,
     ...(parchment && { parchment_mappings_version: parchment }),
-    moddev_gradle_version: mdg,
+    moddevgradle_version: mdg,
     neogradle_version: ng,
   };
 }
