@@ -24,7 +24,7 @@ export async function getNeoForgeVersions(minecraftVersion) {
   const isObfuscated = minecraftVersion.startsWith('1.');
 
   const [neoVersion, mdg, ng, parchment] = await Promise.all([
-    fetch(`${NEOFORGE_VERSION_PATH}?filter=${encodeURIComponent(filter)}`)
+    fetch(`${NEO_VERSION_PATH}?filter=${encodeURIComponent(filter)}`)
       .then((r) => (r.ok ? r.json() : {}))
       .then((d) => d.version ?? ''),
 
