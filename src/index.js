@@ -1,5 +1,7 @@
-// @ts-check
+#!/usr/bin/env node
 import { parseArgs } from 'node:util';
+import { getMinecraftVersion, getFabricVersions } from './fabric.js';
+import { getNeoForgeVersions } from './neoforge.js';
 
 export async function main() {
   const { values: flags, positionals: args } = parseArgs({
@@ -14,13 +16,45 @@ export async function main() {
 
   if (flags.help) {
     console.log(
-      'modver [version] [-f | --fabric] [-n | --neoforge] [-j | --json]',
+      'modver [version|latest|lts] [-f|--fabric] [-n|--neoforge] [-j|--json]',
     );
+    return;
   }
 
-  const minecraftVersion = args[0];
+  const minecraftVersion = await getMinecraftVersion(args[0]);
   const noSpecifiedLoader = !flags.fabric && !flags.neoforge;
   const displayFabric = noSpecifiedLoader || flags.fabric;
   const displayNeoForge = noSpecifiedLoader || flags.neoforge;
-  const outputJson = flags.json;
+
+  const [fabric, neoforge] = await Promise.all([
+    displayFabric ? getFabricVersions(minecraftVersion) : null,
+    displayNeoForge ? getNeoForgeVersions(minecraftVersion) : null,
+  ]);
+
+  const props = { minecraft_version: minecraftVersion, ...fabric, ...neoforge };
+
+  if (flags.json) {
+    console.log(JSON.stringify(props, null, 2));
+    return;
+  }
+
+  console.log(`\nminecraft_version=${minecraftVersion}`);
+
+  if (fabric) {
+    console.log(`\n# Fabric`);
+    for (const [k, v] of Object.entries(fabric)) console.log(`${k}=${v}`);
+  }
+
+  if (neoforge) {
+    console.log(`\n# NeoForge`);
+    for (const [k, v] of Object.entries(neoforge)) console.log(`${k}=${v}`);
+  }
+
+  console.log();
 }
+
+main().catch((err) => {
+  console.error(`Error: ${err.message}`);
+  if (err.cause) console.log(`Cause: ${err.cause}`);
+  process.exit(1);
+});
