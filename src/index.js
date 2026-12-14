@@ -41,12 +41,12 @@ export async function main() {
   console.log(`\nminecraft_version=${minecraftVersion}`);
 
   if (fabric) {
-    console.log(`\n# Fabric`);
+    if (noSpecifiedLoader) console.log(`\n# Fabric`);
     for (const [k, v] of Object.entries(fabric)) console.log(`${k}=${v}`);
   }
 
   if (neoforge) {
-    console.log(`\n# NeoForge`);
+    if (noSpecifiedLoader) console.log(`\n# NeoForge`);
     for (const [k, v] of Object.entries(neoforge)) console.log(`${k}=${v}`);
   }
 
