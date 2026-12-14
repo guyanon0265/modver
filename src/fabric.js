@@ -31,6 +31,7 @@ export async function getMinecraftVersion(request) {
 
 export async function getFabricVersions(minecraftVersion) {
   const isObfuscated = minecraftVersion.startsWith('1.');
+  const unsuffixedVersion = minecraftVersion.split('-')[0];
 
   const [loader, yarn, api] = await Promise.all([
     fetch(`${FABRIC_LOADER_PATH}/${minecraftVersion}`)
@@ -46,7 +47,12 @@ export async function getFabricVersions(minecraftVersion) {
       : '',
 
     getMavenVersions(FABRIC_API_PATH).then(
-      (v) => v.findLast((x) => x.endsWith(`+${minecraftVersion}`)) ?? '',
+      (v) =>
+        v.findLast(
+          (x) =>
+            x.endsWith(`+${minecraftVersion}`) ||
+            x.endsWith(`+${unsuffixedVersion}`),
+        ) ?? '',
     ),
   ]);
 
