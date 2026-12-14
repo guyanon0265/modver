@@ -1,3 +1,5 @@
+import { getMavenVersions } from './utils.js';
+
 const FABRIC_META_BASE = 'https://meta.fabricmc.net/v2/versions';
 const FABRIC_GAME_PATH = `${FABRIC_META_BASE}/game`;
 const FABRIC_YARN_PATH = `${FABRIC_META_BASE}/yarn`;
@@ -7,13 +9,6 @@ const FABRIC_MAVEN_BASE = 'https://maven.fabricmc.net/net/fabricmc/';
 const FABRIC_API_PATH = `${FABRIC_MAVEN_BASE}/fabric-api/fabric-api/maven-metadata.xml`;
 
 const LOOM_VERSION = '1.19-SNAPSHOT';
-
-export async function getMavenVersions(url) {
-  const res = await fetch(url);
-  if (!res.ok) return [];
-  const xml = await res.text();
-  return [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]);
-}
 
 export async function getMinecraftVersion(request) {
   const normalized = request?.toLowerCase();
@@ -49,7 +44,7 @@ export async function getFabricVersions(minecraftVersion) {
           .then((d) => d[0]?.version ?? '')
       : '',
 
-    getMavenVersions(FABRIC_API_META_PATH).then(
+    getMavenVersions(FABRIC_API_PATH).then(
       (v) => v.findLast((x) => x.endsWith(`+${minecraftVersion}`)) ?? '',
     ),
   ]);

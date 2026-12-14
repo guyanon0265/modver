@@ -1,4 +1,4 @@
-import { getMavenVersions } from './fabric';
+import { getMavenVersions } from './utils.js';
 
 const NEOFORGE_MAVEN_BASE =
   'https://maven.neoforged.net/releases/net/neoforged';
