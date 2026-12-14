@@ -36,7 +36,7 @@ export async function getNeoForgeVersions(minecraftVersion) {
 
     isObfuscated
       ? getMavenVersions(PARCHMENT_PATH.replace('{mc}', minecraftVersion)).then(
-          (v) => v.at(-1) ?? '',
+          (v) => v.findLast((x) => !x.includes('-SNAPSHOT')) ?? v.at(-1) ?? '',
         )
       : '',
   ]);
