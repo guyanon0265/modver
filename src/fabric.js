@@ -1,12 +1,13 @@
 import { getMavenVersions } from './utils.js';
 
-const FABRIC_META_BASE = 'https://meta.fabricmc.net/v2/versions';
-const FABRIC_GAME_PATH = `${FABRIC_META_BASE}/game`;
-const FABRIC_YARN_PATH = `${FABRIC_META_BASE}/yarn`;
-const FABRIC_LOADER_PATH = `${FABRIC_META_BASE}/loader`;
+const FABRIC_META_DOMAIN = 'https://meta.fabricmc.net';
+const FABRIC_META_PATH = `${FABRIC_META_DOMAIN}/v2/versions`;
+const FABRIC_GAME_PATH = `${FABRIC_META_PATH}/game`;
+const FABRIC_YARN_PATH = `${FABRIC_META_PATH}/yarn`;
+const FABRIC_LOADER_PATH = `${FABRIC_META_PATH}/loader`;
 
-const FABRIC_MAVEN_BASE = 'https://maven.fabricmc.net/net/fabricmc/';
-const FABRIC_API_PATH = `${FABRIC_MAVEN_BASE}/fabric-api/fabric-api/maven-metadata.xml`;
+const FABRIC_MAVEN_DOMAIN = 'https://maven.fabricmc.net';
+const FABRIC_API_PATH = `${FABRIC_MAVEN_DOMAIN}/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml`;
 
 const LOOM_VERSION = '1.19-SNAPSHOT';
 
