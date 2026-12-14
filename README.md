@@ -4,6 +4,7 @@ The Minecraft Modloader Version CLI (`modver`) is a CLI tool used to fetch the r
 The tool also fetches `ModDevGradle` and `NeoGradle` version data for NeoForge `build.gradle`.
 
 ## Installation
+
 The CLI tool can be installed globally via `npm install -g modver`.  
 Alternatively, it can be run without installation using `npx modver`.
 
@@ -11,7 +12,7 @@ Alternatively, it can be run without installation using `npx modver`.
 
 `modver [version|latest|lts] [-f|--fabric] [-n|--neoforge] [-j|--json]`
 
-**Args**  
+**Args**
 
 `[blank]`:  
 `modver` can be run without arguments or flags. Doing so will display the Latest Stable Version (LTS) for Fabric and NeoForge `gradle.properties`.
@@ -25,15 +26,14 @@ Alternatively, it can be run without installation using `npx modver`.
 `[version]`:  
 `modver 26.1` for example. This will display the relevant property data for the selected version.
 
-
-**Flags**  
+**Flags**
 
 `--fabric` or `-f` displays only property data used in Fabric mods.  
 `--neoforge` or `-n` displays only property data used in NeoForge mods.  
 `--json` or `-j` displays data in JSON format.  
 Multiple flags can be passed together.
 
-Inspired by [`@fabricmc/cli`](https://fabricmc.net/develop/cli/) (Licensed MIT)  
+Inspired by [`@fabricmc/cli`](https://fabricmc.net/develop/cli/) (Licensed MIT)
 
 This is an unofficial tool.  
 Not approved by or affiliated with Minecraft, Mojang AB, or Microsoft.  
