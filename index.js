@@ -1,11 +1,12 @@
+// @ts-check
 import { parseArgs } from 'node:util'
 
-const { flags, args } = parseArgs({
+const { values: flags, positionals: args } = parseArgs({
     options: {
-        fabric: { type: Boolean, short: "f", default: false},
-        neoforge: { type: Boolean, short: "n", default: false},
-        json: { type: Boolean, short: "j", default: false},
-        help: { type: Boolean, short: "h", default: false},
+        fabric: { type: 'boolean', short: "f", default: false},
+        neoforge: { type: 'boolean', short: "n", default: false},
+        json: { type: 'boolean', short: "j", default: false},
+        help: { type: 'boolean', short: "h", default: false},
     },
     allowPositionals: true
 })
@@ -14,8 +15,8 @@ if (flags.help) {
     console.log('modver [version] [-f | --fabric] [-n | --neoforge] [-j | --json]');
 }
 
-const version = args[0];
-const all = !flags.fabric && !flags.neoforge;
-const fabric = all || flags.fabric;
-const neoforge = all || flags.neoforge;
-const json = flags.json;
+const minecraftVersion = args[0];
+const noSpecifiedLoader = !flags.fabric && !flags.neoforge;
+const displayFabric = noSpecifiedLoader || flags.fabric;
+const displayNeoForge = noSpecifiedLoader || flags.neoforge;
+const outputJson = flags.json;
