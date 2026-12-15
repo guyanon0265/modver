@@ -18,11 +18,17 @@
     "node": ">=18.0.0"
   },
   "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.29.0",
-      "onFail": "download"
-    }
+    "packageManager": [
+      {
+        "name": "pnpm",
+        "version": "12.29.0",
+        "onFail": "download"
+      },
+      {
+        "name": "npm",
+        "onFail": "error"
+      }
+    ]
   },
   "packageManager": "pnpm@12.29.0",
   "type": "module"
