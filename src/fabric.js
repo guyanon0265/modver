@@ -7,7 +7,11 @@ const FABRIC_YARN_PATH = `${FABRIC_META_PATH}/yarn`;
 const FABRIC_LOADER_PATH = `${FABRIC_META_PATH}/loader`;
 
 const FABRIC_MAVEN_DOMAIN = 'https://maven.fabricmc.net';
-const FABRIC_API_PATH = `${FABRIC_MAVEN_DOMAIN}/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml`;
+const FABRIC_MAVEN_PATH = 'net/fabricmc';
+const FABRIC_MAVEN_BASE = `${FABRIC_MAVEN_DOMAIN}/${FABRIC_MAVEN_PATH}`;
+
+const FABRIC_API_PATH = `${FABRIC_MAVEN_BASE}/fabric-api/fabric-api/maven-metadata.xml`;
+const FABRIC_LOOM_PATH = `${FABRIC_MAVEN_BASE}/fabric-loom/maven-metadata.xml`;
 
 const LOOM_VERSION = '1.19-SNAPSHOT';
 
