@@ -13,8 +13,6 @@ const FABRIC_MAVEN_BASE = `${FABRIC_MAVEN_DOMAIN}/${FABRIC_MAVEN_PATH}`;
 const FABRIC_API_PATH = `${FABRIC_MAVEN_BASE}/fabric-api/fabric-api/maven-metadata.xml`;
 const FABRIC_LOOM_PATH = `${FABRIC_MAVEN_BASE}/fabric-loom/maven-metadata.xml`;
 
-const LOOM_VERSION = '1.19-SNAPSHOT';
-
 export async function getMinecraftVersion(request) {
   const normalized = request?.toLowerCase();
 
@@ -37,7 +35,7 @@ export async function getFabricVersions(minecraftVersion) {
   const isObfuscated = minecraftVersion.startsWith('1.');
   const unsuffixedVersion = minecraftVersion.split('-')[0];
 
-  const [loader, yarn, api] = await Promise.all([
+  const [loader, yarn, loom, api] = await Promise.all([
     fetch(`${FABRIC_LOADER_PATH}/${minecraftVersion}`)
       .then((r) => (r.ok ? r.json() : []))
       .then(
@@ -49,6 +47,10 @@ export async function getFabricVersions(minecraftVersion) {
           .then((r) => (r.ok ? r.json() : []))
           .then((d) => d[0]?.version ?? '')
       : '',
+
+    getMavenVersions(FABRIC_LOOM_PATH).then(
+      (v) => v.findLast((x) => x.endsWith('-SNAPSHOT')) ?? '',
+    ),
 
     getMavenVersions(FABRIC_API_PATH).then(
       (v) =>
@@ -63,7 +65,7 @@ export async function getFabricVersions(minecraftVersion) {
   return {
     loader_version: loader,
     ...(yarn && { yarn_mappings: yarn }),
-    loom_version: LOOM_VERSION,
+    loom_version: loom,
     fabric_api_version: api,
   };
 }
