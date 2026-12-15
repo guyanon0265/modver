@@ -5,37 +5,57 @@ The tool also fetches `ModDevGradle` and `NeoGradle` version data for NeoForge `
 
 ## Installation
 
-The CLI tool can be installed globally via `npm install -g modver`.  
-Alternatively, it can be run without installation using `npx modver@latest`.
+```bash
+# Install globally
+npm install -g modver
+
+# Update to latest version
+npm install -g modver@latest
+
+# Run without installation
+npx modver@latest
+```
 
 ## Usage
 
-```
+```bash
+# General format
 modver [version|stable|latest] [-f|--fabric] [-n|--neoforge] [-j|--json]
 ```
 
-**Command**
-```
-modver
-```
-Running `modver` without arguments or flags will display the latest stable recommended versions for Fabric and NeoForge `gradle.properties`.
+### Args
 
-**Args**
+`modver` / `modver stable`: Displays the latest stable recommended versions for Fabric and NeoForge `gradle.properties`.
 
-`modver stable` is equivalent to running `modver` without args.
+`modver latest`: Displays the latest versions of properties, including unstable versions.
 
-`modver latest` will display the latest versions of properties, including unstable versions.
+`modver [version]`: Displays the relevant property data for the selected version.
 
-`[version]`:  
-`modver 26.1` for example. This will display the relevant property data for the selected version.
+### Flags
 
-**Flags**
+| Flag | Alias | Description |
+| :--- | :---: | :---------- |
+| `--fabric` | `-f` | Displays only property data used in Fabric mods |
+| `--neoforge` | `-n` | Displays only property data used in NeoForge mods |  
+| `--json` | `-j` | Displays data in JSON format |
 
-`--fabric` or `-f` displays only property data used in Fabric mods.  
-`--neoforge` or `-n` displays only property data used in NeoForge mods.  
-`--json` or `-j` displays data in JSON format.  
 Multiple flags can be passed together.
 
+### Examples
+
+```bash
+# Display the latest stable versions for both modloaders
+modver
+
+# Display recommended NeoForge versions for a specific Minecraft version
+modver 26.1 -n
+
+# Display the latest (including unstable) Fabric versions as JSON
+modver latest -f --json
+# or
+modver latest -jf
+```
+---
 Inspired by [`@fabricmc/cli`](https://fabricmc.net/develop/cli/) (Licensed MIT)
 
 *This is an unofficial tool.  
