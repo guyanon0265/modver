@@ -14,7 +14,7 @@ const LOOM_VERSION = '1.19-SNAPSHOT';
 export async function getMinecraftVersion(request) {
   const normalized = request?.toLowerCase();
 
-  if (normalized && normalized !== 'latest' && normalized !== 'lts') {
+  if (normalized && normalized !== 'latest' && normalized !== 'stable') {
     return request;
   }
 

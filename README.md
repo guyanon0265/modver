@@ -10,17 +10,20 @@ Alternatively, it can be run without installation using `npx modver`.
 
 ## Usage
 
-`modver [version|latest|lts] [-f|--fabric] [-n|--neoforge] [-j|--json]`
+```
+modver [version|stable|latest] [-f|--fabric] [-n|--neoforge] [-j|--json]
+```
+
+**Command**
+```
+modver
+```
+Running `modver` without arguments or flags will display the latest stable recommended versions for Fabric and NeoForge `gradle.properties`.
 
 **Args**
 
-`[blank]`:  
-`modver` can be run without arguments or flags. Doing so will display the Latest Stable Version (LTS) for Fabric and NeoForge `gradle.properties`.
+`modver stable` is equivalent to running `modver` without args.
 
-`lts`:  
-`modver lts` is equivalent to running `modver` without args.
-
-`latest`:  
 `modver latest` will display the latest versions of properties, including unstable versions.
 
 `[version]`:  
@@ -35,6 +38,6 @@ Multiple flags can be passed together.
 
 Inspired by [`@fabricmc/cli`](https://fabricmc.net/develop/cli/) (Licensed MIT)
 
-This is an unofficial tool.  
+*This is an unofficial tool.  
 Not approved by or affiliated with Minecraft, Mojang AB, or Microsoft.  
-Not approved by or affiliated with FabricMC or NeoForged.
+Not approved by or affiliated with FabricMC or NeoForged.*

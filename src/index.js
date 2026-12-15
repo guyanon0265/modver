@@ -16,7 +16,7 @@ export async function main() {
 
   if (flags.help) {
     console.log(
-      'modver [version|latest|lts] [-f|--fabric] [-n|--neoforge] [-j|--json]',
+      'modver [version|stable|latest] [-f|--fabric] [-n|--neoforge] [-j|--json]',
     );
     return;
   }
