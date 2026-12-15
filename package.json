@@ -1,6 +1,6 @@
 {
   "name": "modver",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Fetches and displays Fabric and NeoForge version data",
   "main": "src/index.js",
   "bin": {

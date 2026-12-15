@@ -6,7 +6,7 @@ The tool also fetches `ModDevGradle` and `NeoGradle` version data for NeoForge `
 ## Installation
 
 The CLI tool can be installed globally via `npm install -g modver`.  
-Alternatively, it can be run without installation using `npx modver`.
+Alternatively, it can be run without installation using `npx modver@latest`.
 
 ## Usage
 
